@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fa">
+<title>SIZE OS</title>
+<style>
+
+:root{color-scheme:light;--bg:#f5f7fa;--card:#fff;--field:#f8fafc;--text:#182437;--muted:#526176;--line:#dce3ec;--accent:#315eaa;--soft:#eaf1fc;--good:#23754b;--goodbg:#e9f7ef;--warn:#a34c15;--warnbg:#fff1e5;--danger:#b53b42;--dangerbg:#fcebed;--on:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1421;--card:#152031;--field:#101b2b;--text:#eef4ff;--muted:#a9b8cc;--line:#2b3a50;--accent:#87aeff;--soft:#1e3150;--good:#92dfb2;--goodbg:#183729;--warn:#ffc186;--warnbg:#39291d;--danger:#ff9da1;--dangerbg:#40262c;--on:#0c1421}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:600px;margin:auto;padding:16px 16px 32px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:12px}h1{font-size:30px;line-height:1.15;letter-spacing:1.5px;margin:0}h2{font-size:18px;margin:0 0 8px}h3{font-size:17px;margin:0;overflow-wrap:anywhere}.sub{font-size:13px;margin:5px 0 0;color:var(--muted);line-height:1.35}.version{font-size:11px;color:var(--muted);margin-top:5px;text-align:left}.controls{display:flex;gap:6px;flex-shrink:0}
+button,input,select,textarea{font:inherit;color:var(--text)}button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:40px;font-weight:600}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.pill{border-radius:999px;font-size:12px;padding:8px 10px;min-height:34px;white-space:nowrap}.primary,nav button.active{background:var(--accent);color:var(--on);border-color:var(--accent)}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}nav button{font-size:13px;padding:9px 3px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 10px}
+label{display:block;font-size:12px;font-weight:600;line-height:1.2;margin:0 0 3px}.optional{font-size:11px;font-weight:400;color:var(--muted)}
+input,select,textarea{display:block;width:100%;min-width:0;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:8px;font-size:16px}input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}textarea{resize:vertical;min-height:44px;line-height:24px}textarea:focus{min-height:76px}select:invalid,select.empty-select{color:var(--muted)}
+.field{min-width:0;margin-bottom:6px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.due-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>*{min-width:0}.full{width:100%;min-height:44px}
+.picker{position:relative;display:flex;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:10px;min-height:44px;overflow:hidden}.pick-main{position:relative;flex:1;min-width:0;height:42px;display:flex;align-items:center}.face{display:flex;align-items:center;justify-content:space-between;gap:3px;width:100%;padding:0 7px;pointer-events:none;font-size:12px;white-space:nowrap}.face span{overflow:hidden;text-overflow:ellipsis}.face svg{height:15px;width:15px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8}.pick-main input{position:absolute;inset:0;opacity:0;padding:0;margin:0;border:0;width:100%;height:100%;cursor:pointer}.pick-main input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0}.picker:focus-within{outline:2px solid var(--accent)}.picker .clear{width:27px;height:42px;min-height:42px;padding:0;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;color:var(--muted);font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px}.stat{padding:9px 4px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center;min-height:63px;font-weight:400}.stat strong{display:block;font-size:25px;font-variant-numeric:tabular-nums;line-height:1.2}.stat span{display:block;font-size:11px;color:var(--muted);margin-top:3px}.stat.selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.overdue{color:var(--danger)}.urgent{color:var(--warn)}.upcoming{color:var(--accent)}.later{color:var(--good)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.filters .search{grid-column:1/-1}
+.item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.item-top>div{min-width:0;flex:1}.tag{display:inline-block;border-radius:999px;padding:4px 7px;font-size:11px;font-weight:650;background:var(--soft);color:var(--accent);line-height:1.25;white-space:normal;overflow-wrap:anywhere}.tag.overdue{background:var(--dangerbg);color:var(--danger)}.tag.urgent{background:var(--warnbg);color:var(--warn)}.tag.later{background:var(--goodbg);color:var(--good)}.tag.done{background:var(--field);color:var(--muted)}.muted{color:var(--muted);font-size:13px;line-height:1.45;overflow-wrap:anywhere;margin:5px 0}.category{font-size:11px;color:var(--muted);margin:0 0 4px}.date-line{font-size:14px;font-variant-numeric:tabular-nums;margin:5px 0 0;overflow-wrap:anywhere}.target{font-size:12px;line-height:1.45;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}.target.alert{color:var(--warn)}.actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.actions button,.actions a{flex:1;min-width:60px;font-size:13px;min-height:40px;padding:8px 5px}.actions a{display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:10px;border:1px solid var(--line);color:var(--accent);font-weight:600}.danger{color:var(--danger)}.empty{text-align:center;color:var(--muted);padding:20px 8px;font-size:14px;line-height:1.5}.notice{padding:9px 12px;border-radius:10px;background:var(--soft);color:var(--accent);font-size:13px;margin-bottom:8px;overflow-wrap:anywhere}.notice.error{background:var(--dangerbg);color:var(--danger)}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 0;border-top:1px solid var(--line)}.setting-row span{flex:1;min-width:0;overflow-wrap:anywhere}.setting-row button{font-size:13px}.file{position:absolute;width:1px;height:1px;opacity:0}.formhead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}.formhead h2{margin:0}.formhead button{min-height:32px;padding:5px 9px;font-size:12px}.spacer{height:6px}footer{font-family:system-ui,sans-serif;text-align:center;color:var(--muted);font-size:12px;font-weight:400;line-height:1.5;margin:12px 0 0;padding:0}
+[hidden]{display:none!important}
+@media(max-width:360px){main{padding:12px 10px 25px}h1{font-size:25px;letter-spacing:1px}.pill{padding:7px 7px}.card{padding:10px}.face{padding:0 5px;font-size:11px}.picker .clear{width:24px}.controls{gap:5px}.sub{font-size:12px}}
+/* SIZE OS: product-specific layout additions; shared colors, typography and footer inherited. */
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+.form-grid .wide{grid-column:1/-1}.form-grid .field{margin-bottom:6px}
+details.more{margin:5px 0 9px;border:1px solid var(--line);border-radius:10px;background:var(--field)}
+details.more summary{font-size:13px;font-weight:600;cursor:pointer;padding:12px;min-height:42px}
+details.more[open] summary{border-bottom:1px solid var(--line)}
+.details-body{padding:10px}.details-body .field{margin-bottom:8px}
+.measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+.metric-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 36px;gap:6px;align-items:end;margin:6px 0}
+.metric-row button{padding:0;min-width:0;height:44px}.metric-row .field{margin:0}.unit-input{position:relative}.unit-input input{padding-right:38px}.unit-input span{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);pointer-events:none}
+.fit-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.fit-row button{font-size:12px;white-space:normal;padding:6px 3px;min-height:40px}.fit-row button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.card-size{font-size:32px;font-weight:750;line-height:1.1;overflow-wrap:anywhere;margin:8px 0;font-variant-numeric:tabular-nums}
+.tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:50%}.tag.good{background:var(--goodbg);color:var(--good)}.tag.favorite{background:var(--warnbg);color:var(--warn)}
+.measure-line{display:flex;flex-wrap:wrap;gap:5px 13px;font-size:13px;color:var(--muted);margin:7px 0;line-height:1.5;overflow-wrap:anywhere}
+.measure-line b{color:var(--text);font-weight:600}
+.filters .wide{grid-column:1/-1}.filters select,.filters input{min-width:0}
+.compare-head{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.compare-card{border:1px solid var(--line);border-radius:10px;background:var(--field);padding:9px;min-width:0;overflow-wrap:anywhere}
+.compare-card strong{display:block;font-size:22px;margin:5px 0}.compare-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;font-variant-numeric:tabular-nums}
+.compare-table th,.compare-table td{padding:9px 3px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.compare-table th{text-align:left;color:var(--muted);font-size:11px;font-weight:600}.compare-table th:first-child{width:34%}.compare-table th:not(:first-child),.compare-table td:not(:first-child){text-align:right}.compare-table td:last-child{color:var(--accent)}.compare-table tr:last-child td{border-bottom:0}
+.setting-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:end}.setting-form .field{margin:0}.setting-form button{height:44px}.setting-row .manage-actions{display:flex;gap:4px;flex:none}.setting-row .manage-actions button{min-height:32px;padding:5px 8px}
+.unit-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px}.unit-toggle button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.fav-btn[aria-pressed=true]{color:var(--warn);border-color:var(--warn)}.ref-btn[aria-pressed=true]{color:var(--good);border-color:var(--good)}
+.copybox{width:100%;min-height:140px}.hint{font-size:12px;line-height:1.45;color:var(--muted);margin:6px 0;overflow-wrap:anywhere}
+@media(max-width:360px){.form-grid{gap:0 5px}.measure-grid{gap:0 5px}.fit-row button{font-size:11px}.tags{max-width:46%}}
+
+@media(max-height:650px) and (max-width:420px){header{margin-bottom:8px}.card{padding:10px}.form-grid .field{margin-bottom:4px}details.more{margin:2px 0 5px}.sub{line-height:1.2}}
+
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>SIZE OS</h1><div id="subtitle" class="sub"></div><div class="version">v1.0.0</div></div><div class="controls"><button id="language" class="pill" type="button"></button><button id="theme" class="pill" type="button"></button></div></header>
+<nav id="nav" aria-label="Navigation"></nav>
+<div id="notice" class="notice" role="status" hidden></div>
+<div id="blocked" class="notice error" role="alert" hidden></div>
+<div id="screen"></div>
+<section class="card" id="copyPanel" hidden><div class="formhead"><h2 id="copyHeading"></h2><button type="button" id="copyClose" data-action="closeCopy"></button></div><p id="copyHint" class="hint"></p><textarea id="copyText" class="copybox" readonly aria-label="Size information"></textarea></section>
+<footer><div>Built on iPhone</div><div>100 Days of Building — DAY 23</div><div>Build. Learn. Repeat.</div></footer>
+</main>
+<script>
+"use strict";
+const KEY="size-os-v1",SCHEMA=1,APP="SIZE OS";
+const $=id=>document.getElementById(id), clone=x=>JSON.parse(JSON.stringify(x)), uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CATS=[
+ ["tops","トップス","Tops","upper"],["outerwear","アウター","Outerwear","upper"],["bottoms","ボトムス","Bottoms","bottom"],["shoes","靴","Shoes","shoe"],["accessories","アクセサリー","Accessories","accessory"],["other","その他","Other","other"]
+];
+const FIELDS={
+ upper:[["length","着丈","Length"],["shoulder","肩幅","Shoulder width"],["chestWidth","身幅（平置き）","Chest width (flat)"],["sleeve","袖丈","Sleeve length"],["yuki","裄丈","Center-back sleeve"]],
+ bottom:[["waistCirc","ウエスト（周囲）","Waist circumference"],["waistFlat","ウエスト（平置き）","Waist width (flat)"],["rise","股上","Rise"],["inseam","股下","Inseam"],["thigh","わたり幅","Thigh width (flat)"],["hem","裾幅","Hem width (flat)"]],
+ shoe:[["footLength","足長（身体寸法）","Foot length (body)"],["footWidth","足幅（身体寸法）","Foot width (body)"]],
+ accessory:[["accessoryLength","長さ","Length"],["accessoryWidth","幅","Width"]],
+ other:[]
+};
+const FIT=[["small","小さい","Too small"],["right","ちょうどいい","Just right"],["large","大きい","Too large"]];
+const CUT=[["slim","スリム","Slim"],["regular","レギュラー","Regular"],["relaxed","リラックス","Relaxed"],["oversized","オーバーサイズ","Oversized"],["other","その他","Other"]];
+const SYS=["JP","US","EU","UK","CN","KR","Other"];
+const L={
+ subtitle:["自分のサイズを知り、自分に合う服を見つけよう。","Know your size. Find your fit."],
+ add:["登録","Add"],list:["一覧","List"],compare:["比較","Compare"],settings:["設定","Settings"],new:["新規登録","New size"],edit:["編集","Edit"],delete:["削除","Delete"],cancel:["キャンセル","Cancel"],save:["保存する","Save"],register:["登録する","Add size"],required:["必須","required"],optional:["任意","optional"],
+ person:["人物","Person"],self:["自分","Myself"],category:["カテゴリー","Category"],brand:["ブランド","Brand"],brandPh:["例：GU","e.g. GU"],product:["商品名","Product name"],productPh:["例：コート","e.g. Coat"],size:["サイズ","Size"],sizePh:["例：XS、25.5、W30","e.g. XS, 25.5, W30"],fit:["フィット感","Fit"],cut:["シルエット","Silhouette"],system:["サイズ表記","Size system"],select:["選択してください","Select an option"],more:["詳細寸法・追加情報","Measurements & details"],measure:["実寸","Measurements"],bodyMeasure:["足の実寸（身体寸法）","Foot measurements (body)"],garmentHint:["衣類自体の寸法を入力してください。平置きの幅と周囲の長さは区別してください。","Enter garment measurements. Keep flat widths separate from circumferences."],shoeHint:["足そのものの寸法です。靴の外寸・表記サイズとは別です。","Measure the foot itself, not the shoe exterior or size label."],numberPh:["例：50","e.g. 50"],widthCode:["ワイズ","Width code"],widthPh:["例：2E","e.g. 2E"],customMetric:["カスタム寸法","Custom measurements"],metricName:["測定項目","Measurement name"],metricPh:["例：首回り","e.g. Neck circumference"],addMetric:["＋測定項目を追加","+ Add measurement"],remove:["解除","Clear"],url:["URL","URL"],urlPh:["https://","https://"],note:["メモ","Note"],notePh:["メモを入力","Enter a note"],
+ allPeople:["すべての人物","All people"],allCats:["すべてのカテゴリー","All categories"],search:["検索","Search"],all:["すべて","All"],favorites:["お気に入り","Favorites"],references:["基準服","Reference items"],newest:["登録が新しい順","Newest first"],oldest:["登録が古い順","Oldest first"],brandAsc:["ブランド順","Brand A–Z"],empty:["登録されたサイズはありません。","No saved sizes yet."],noMatch:["該当するサイズはありません。","No matching sizes."],favorite:["お気に入り","Favorite"],reference:["基準服","Reference"],setRef:["基準服に設定","Set reference"],unsetRef:["基準服を解除","Clear reference"],open:["開く","Open"],copy:["コピー","Copy"],copyTitle:["サイズ情報","Size information"],copyHelp:["メモ・URL・人物名を含めず、登録内容のサイズ情報だけをコピーします。","Copy size details without the note, URL or person name."],copied:["コピーしました。","Copied."],copyManual:["自動コピーできませんでした。下の内容を選択してコピーしてください。","Automatic copy failed. Select and copy the text below."],close:["閉じる","Close"],
+ compareA:["基準・比較元","Reference / first item"],compareB:["比較対象","Second item"],pickItem:["商品を選択","Select an item"],compareIntro:["同じカテゴリーの2商品を選択してください。","Select two items in the same category."],compareNeed:["比較できる項目がありません。実寸を登録してください。","No comparable measurements. Add measurements to your records."],difference:["差（B−A）","Δ (B−A)"],compareHint:["同じ測定方法の値のみ比較してください。未入力は — で表示します。","Compare only measurements taken the same way. Missing values appear as —."],noSecond:["同じカテゴリーの別の商品がありません。","No other item in this category."],widthCodeCompare:["ワイズ（表記）","Width code (label)"],
+ people:["人物管理","People"],personPh:["例：家族","e.g. Family member"],categories:["カテゴリー管理","Categories"],categoryPh:["例：帽子","e.g. Hats"],template:["寸法テンプレート","Measurement template"],templateUpper:["トップス／アウター","Tops / outerwear"],templateBottom:["ボトムス","Bottoms"],templateShoe:["靴","Shoes"],templateAccessory:["アクセサリー","Accessories"],templateOther:["カスタム項目のみ","Custom measurements only"],addBtn:["追加","Add"],builtIn:["初期設定","Built-in"],unit:["寸法単位","Measurement unit"],unitHelp:["入力・一覧・比較の表示単位を切り替えます。保存済み寸法は維持されます。","Changes the unit in forms, lists and comparisons without changing saved dimensions."],backup:["バックアップ","Backup"],backupHelp:["端末内のデータをJSONで保存・復元できます。復元は現在の記録を置き換えます。","Export and restore your local data as JSON. Restoring replaces current records."],export:["JSONを保存","Export JSON"],import:["JSONから復元","Restore JSON"],privacy:["プライバシー","Privacy"],privacyText:["記録はこの端末のブラウザ内に保存されます。自動同期はありません。アクセス解析には人物名・サイズ・寸法・メモなどの登録内容を送信しません。共有は利用者自身で行ってください。","Records stay in this browser. There is no automatic sync. Analytics does not receive names, sizes, measurements or notes. Share only what you choose."],
+ saved:["保存しました。","Saved."],added:["登録しました。","Added."],deleted:["削除しました。","Deleted."],confirmDelete:["このサイズを削除しますか？","Delete this saved size?"],confirmReplaceRef:["この人物・カテゴリーには基準服があります。新しい商品を基準服にしますか？","A reference already exists for this person and category. Replace it?"],discard:["入力中の内容を破棄しますか？","Discard unsaved changes?"],changeCat:["カテゴリー変更により、該当しない寸法項目が消去されます。続けますか？","Changing category removes measurements that do not apply. Continue?"],personUsed:["この人物のサイズが登録されています。先に関連する記録を変更または削除してください。","This person has saved sizes. Reassign or delete those records first."],categoryUsed:["このカテゴリーのサイズが登録されています。先に関連する記録を変更または削除してください。","This category has saved sizes. Reassign or delete those records first."],confirmPerson:["この人物を削除しますか？","Delete this person?"],confirmCategory:["このカテゴリーを削除しますか？","Delete this category?"],rename:["名前を編集","Rename"],renamePrompt:["新しい名前を入力してください。","Enter a new name."],invalidPerson:["人物を選択してください。","Select a person."],invalidCat:["カテゴリーを選択してください。","Select a category."],invalidBrand:["ブランドを入力してください。不明の場合は「不明」と入力できます。","Enter a brand. Use Unknown if needed."],invalidSize:["サイズを入力してください。","Enter a size."],invalidMeasure:["寸法には0より大きい有効な数値を入力してください。","Enter valid measurement numbers greater than zero."],invalidMetric:["カスタム寸法は項目名と数値を両方入力し、名前を重複させないでください。","Enter both a name and value for each custom measurement, with unique names."],invalidURL:["http:// または https:// から始まる有効なURLを入力してください。","Enter a valid http:// or https:// URL."],invalidName:["名前を入力してください。","Enter a name."],duplicateName:["同じ名前が登録されています。","That name already exists."],storageError:["保存できません。データは変更されていません。","Could not save. Data has not been changed."],loadError:["保存データが読み込めません。復元するまで変更できません。","Saved data could not be loaded. Restore a valid backup before making changes."],conflict:["別の画面でデータが更新されました。再読み込みしてください。","Data changed in another tab. Reload before making changes."],restoreConfirm:["現在のデータをバックアップで置き換えますか？","Replace current data with this backup?"],restoreError:["復元できませんでした。正しいSIZE OSバックアップを選択してください。","Could not restore. Choose a valid SIZE OS backup."],restored:["バックアップを復元しました。","Backup restored."],exportError:["バックアップを作成できませんでした。","Could not create a backup."],reload:["再読み込み","Reload"],limit:["登録上限に達しました。","The entry limit has been reached."],notSpecified:["その他・不明","Other / unknown"]
+};
+const t=k=>L[k]?.[state.lang==="ja"?0:1]??k, pair=(a,b)=>state.lang==="ja"?a:b;
+const fold=s=>String(s??"").normalize("NFKC").trim().toLowerCase();
+const str=(v,n)=>typeof v==="string"&&v.length<=n;
+const nameOK=(v,max=60)=>str(v,max)&&v.trim().length>=1&&v===v.trim();
+const hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const numOK=v=>typeof v==="number"&&Number.isFinite(v)&&v>0&&v<=1000000;
+const timestampOK=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}T/.test(s)&&!isNaN(Date.parse(s));
+function validURL(v){if(!v)return true;try{const u=new URL(v);return /^https?:$/.test(u.protocol)&&!!u.hostname&&!u.username&&!u.password}catch{return false}}
+function defaults(){return {schemaVersion:SCHEMA,lang:"ja",theme:"light",unit:"cm",people:[],categories:[],items:[]}}
+function catsOf(s){return [...CATS.map(c=>({id:c[0],name:c[1],en:c[2],template:c[3],builtIn:true})),...s.categories]}
+function peopleOf(s){return [{id:"self",name:pair("自分","Myself"),builtIn:true},...s.people]}
+function catDef(id,s=state){return catsOf(s).find(c=>c.id===id)}
+function catName(id){const c=catDef(id);return c?(c.builtIn?pair(c.name,c.en):c.name):""}
+function personName(id){return peopleOf(state).find(p=>p.id===id)?.name??""}
+function fieldsFor(id,s=state){const c=catDef(id,s);return c?FIELDS[c.template]||[]:[]}
+function fieldLabel(k){const f=Object.values(FIELDS).flat().find(x=>x[0]===k);return f?pair(f[1],f[2]):k}
+function optionLabel(arr,id){const a=arr.find(x=>x[0]===id);return a?pair(a[1],a[2]):""}
+function validate(s){
+ if(!s||s.schemaVersion!==SCHEMA||!["ja","en"].includes(s.lang)||!["light","dark"].includes(s.theme)||!["cm","inch"].includes(s.unit)||!Array.isArray(s.people)||!Array.isArray(s.categories)||!Array.isArray(s.items)||s.people.length>500||s.categories.length>500||s.items.length>20000)throw Error("schema");
+ const people=new Set(["self"]),pn=new Set(["自分","myself"]),cats=new Set(CATS.map(x=>x[0])),cn=new Set(CATS.flatMap(x=>[fold(x[1]),fold(x[2])]));
+ for(const p of s.people){if(!p||!str(p.id,100)||!p.id||people.has(p.id)||!nameOK(p.name)||pn.has(fold(p.name)))throw Error("person");people.add(p.id);pn.add(fold(p.name))}
+ for(const c of s.categories){if(!c||!str(c.id,100)||!c.id||cats.has(c.id)||!nameOK(c.name)||cn.has(fold(c.name))||!hasOwn(FIELDS,c.template))throw Error("category");cats.add(c.id);cn.add(fold(c.name))}
+ const ids=new Set(),refs=new Set();
+ for(const i of s.items){
+  if(!i||!str(i.id,100)||!i.id||ids.has(i.id)||!people.has(i.person)||!cats.has(i.category)||!str(i.brand,120)||!i.brand.trim()||!str(i.product,160)||!str(i.size,80)||!i.size.trim()||!["",...FIT.map(x=>x[0])].includes(i.fit)||!["",...CUT.map(x=>x[0])].includes(i.cut)||!["",...SYS].includes(i.system)||!str(i.widthCode,40)||!str(i.url,2000)||!validURL(i.url)||!str(i.note,1000)||typeof i.favorite!=="boolean"||typeof i.reference!=="boolean"||!timestampOK(i.created)||!timestampOK(i.updated)||!i.measures||typeof i.measures!=="object"||Array.isArray(i.measures)||!Array.isArray(i.extras)||i.extras.length>20)throw Error("record");
+  const legal=new Set(fieldsFor(i.category,s).map(x=>x[0]));
+  if(Object.entries(i.measures).some(([k,v])=>!legal.has(k)||!numOK(v)))throw Error("measure");
+  if(i.widthCode&&catDef(i.category,s)?.template!=="shoe")throw Error("width");
+  const en=new Set();
+  for(const x of i.extras){if(!x||!str(x.name,60)||!x.name.trim()||en.has(fold(x.name))||!numOK(x.cm))throw Error("extra");en.add(fold(x.name))}
+  const rk=JSON.stringify([i.person,i.category]);if(i.reference){if(refs.has(rk))throw Error("reference");refs.add(rk)}ids.add(i.id)
+ }
+ return clone(s)
+}
+let state=defaults(),loadedRaw=null,blocked=false,blockReason="",tab="add",editing=null,noticeTimer;
+try{loadedRaw=localStorage.getItem(KEY);if(loadedRaw!==null)state=validate(JSON.parse(loadedRaw))}catch{blocked=true;blockReason="loadError"}
+function message(k,error=false){const e=$("notice");e.textContent=t(k);e.className="notice"+(error?" error":"");e.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>e.hidden=true,error?8000:3500)}
+function updateBlock(){const e=$("blocked");e.hidden=!blocked;e.textContent=blocked?t(blockReason):""}
+function commit(next,restore=false){if(blocked&&!restore){message(blockReason,true);return false}try{const current=localStorage.getItem(KEY);if(current!==loadedRaw){blocked=true;blockReason="conflict";updateBlock();message("conflict",true);return false}const clean=validate(next),raw=JSON.stringify(clean);localStorage.setItem(KEY,raw);state=clean;loadedRaw=raw;blocked=false;blockReason="";updateBlock();return true}catch{message("storageError",true);return false}}
+function mutate(fn,msg){const n=clone(state);fn(n);if(!commit(n))return false;if(msg)message(msg);return true}
+window.addEventListener("storage",e=>{if(e.key===KEY||e.key===null){blocked=true;blockReason="conflict";updateBlock()}});
+const factor=u=>u==="inch"?2.54:1;
+function decimal(v,d=4){return Number(v.toFixed(d)).toString()}
+function valueText(cm,u=state.unit){return decimal(cm/factor(u),6)}
+function showNum(cm,u=state.unit){return new Intl.NumberFormat(state.lang==="ja"?"ja-JP":"en-US",{maximumFractionDigits:3,useGrouping:false}).format(cm/factor(u))}
+function parseCell(text,u){const raw=String(text).trim().normalize("NFKC").replace(",",".");if(!raw)return {text:String(text),cm:null};if(!/^\+?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw))return {text:String(text),cm:null};const cm=Number(raw)*factor(u);return {text:String(text),cm:numOK(cm)?cm:null}}
+function cell(cm){return {text:valueText(cm),cm}}
+function reunitDraft(){for(const m of [...Object.values(draft.measures),...draft.extras.map(x=>x.val)])if(numOK(m.cm))m.text=valueText(m.cm)}
+function blank(person="self"){return {person,category:"",brand:"",product:"",size:"",system:"",fit:"",cut:"",widthCode:"",url:"",note:"",measures:{},extras:[],details:false}}
+let draft=blank(),original=clone(draft);
+let search="",personFilter="",catFilter="",flagFilter="all",sort="newest",compareA="",compareB="",copyText="",copyShown=false;
+function capture(){
+ if(tab!=="add"||!$("sizeForm"))return;
+ for(const k of ["person","category","brand","product","size","system","cut","widthCode","url","note"]){const el=$("f-"+k);if(el&&k!=="category")draft[k]=el.value}
+ draft.details=$("detailPanel").open;
+ document.querySelectorAll("[data-measure]").forEach(e=>{const k=e.dataset.measure,v=e.value,old=draft.measures[k];if(!old||v!==old.text){if(v.trim())draft.measures[k]=parseCell(v,state.unit);else delete draft.measures[k]}});
+ document.querySelectorAll("[data-extra]").forEach(e=>{const x=draft.extras.find(a=>a.id===e.dataset.extra);if(!x)return;const k=e.dataset.part;if(k==="name")x.name=e.value;else if(e.value!==x.val.text)x.val=parseCell(e.value,state.unit)});
+}
+function snapshot(d){return JSON.stringify({...d,details:false})}
+function dirty(){capture();return snapshot(draft)!==snapshot(original)}
+function opt(value,label,selected){return '<option value="'+esc(value)+'"'+(value===selected?" selected":"")+'>'+esc(label)+'</option>'}
+function personOptions(selected,all=false){return (all?opt("",t("allPeople"),selected):opt("",t("select"),selected))+peopleOf(state).map(x=>opt(x.id,x.name,selected)).join("")}
+function catOptions(selected,all=false){return opt("",t(all?"allCats":"select"),selected)+catsOf(state).map(x=>opt(x.id,catName(x.id),selected)).join("")}
+function enumOptions(arr,selected){return opt("",t("select"),selected)+arr.map(x=>opt(x[0],optionLabel(arr,x[0]),selected)).join("")}
+function label(id,key,req=false){return '<label for="'+id+'">'+esc(t(key))+' <span class="optional">('+esc(t(req?"required":"optional"))+')</span></label>'}
+function fieldLabelHTML(id,txt){return '<label for="'+id+'">'+esc(txt)+' <span class="optional">('+esc(t("optional"))+')</span></label>'}
+function inputField(k,ph,max,required=false,wide=false,type="text"){return '<div class="field'+(wide?' wide':'')+'">'+label("f-"+k,k,required)+'<input id="f-'+k+'" type="'+type+'" maxlength="'+max+'" '+(required?'required ':'')+'placeholder="'+esc(t(ph))+'" value="'+esc(draft[k])+'"'+(type==="url"?' inputmode="url" autocomplete="url"':'')+'></div>'}
+function selectField(k,options,req=false){return '<div class="field">'+label("f-"+k,k,req)+'<select id="f-'+k+'" '+(req?'required ':'')+'class="'+(!draft[k]?"empty-select":"")+'">'+options+'</select></div>'}
+function unitInput(id,attr,txt){return '<div class="unit-input"><input id="'+id+'" type="text" inputmode="decimal" maxlength="24" placeholder="'+esc(t("numberPh"))+'" value="'+esc(txt??"")+'" '+attr+'><span>'+esc(state.unit)+'</span></div>'}
+function renderMeasures(){
+ const fields=fieldsFor(draft.category),shoe=catDef(draft.category)?.template==="shoe";
+ if(!draft.category)return '<p class="hint">'+esc(t("invalidCat"))+'</p>';
+ let html='<h3>'+esc(t(shoe?"bodyMeasure":"measure"))+'</h3><p class="hint">'+esc(t(shoe?"shoeHint":"garmentHint"))+'</p><div class="measure-grid">';
+ html+=fields.map(f=>'<div class="field">'+fieldLabelHTML("m-"+f[0],pair(f[1],f[2]))+unitInput("m-"+f[0],'data-measure="'+f[0]+'"',draft.measures[f[0]]?.text)+'</div>').join("");
+ if(shoe)html+=inputField("widthCode","widthPh",40);
+ html+='</div><h3>'+esc(t("customMetric"))+'</h3>';
+ html+=draft.extras.map(x=>'<div class="metric-row"><div class="field">'+fieldLabelHTML("n-"+x.id,t("metricName"))+'<input id="n-'+x.id+'" data-extra="'+x.id+'" data-part="name" maxlength="60" placeholder="'+esc(t("metricPh"))+'" value="'+esc(x.name)+'"></div><div class="field">'+fieldLabelHTML("v-"+x.id,t("measure"))+unitInput("v-"+x.id,'data-extra="'+x.id+'" data-part="value"',x.val.text)+'</div><button type="button" data-action="removeMetric" data-id="'+x.id+'" aria-label="'+esc(t("remove"))+'">×</button></div>').join("");
+ return html+'<button class="full" type="button" data-action="addMetric">'+esc(t("addMetric"))+'</button>'
+}
+function renderForm(){
+ return '<section class="card"><div class="formhead"><h2>'+esc(t(editing?"edit":"new"))+'</h2>'+(editing?'<button type="button" data-action="cancelEdit">'+esc(t("cancel"))+'</button>':'')+'</div><form id="sizeForm" novalidate><div class="form-grid">'+selectField("person",personOptions(draft.person),true)+selectField("category",catOptions(draft.category),true)+inputField("brand","brandPh",120,true)+inputField("size","sizePh",80,true)+inputField("product","productPh",160,false,true)+'</div><div class="field">'+label("fit-label","fit")+'<div class="fit-row" id="fit-label" role="group" aria-label="'+esc(t("fit"))+'">'+FIT.map(x=>'<button type="button" data-fit="'+x[0]+'" aria-pressed="'+(draft.fit===x[0])+'">'+esc(optionLabel(FIT,x[0]))+'</button>').join("")+'</div></div><details class="more" id="detailPanel"'+(draft.details?" open":"")+'><summary>'+esc(t("more"))+'</summary><div class="details-body"><div class="form-grid">'+selectField("cut",enumOptions(CUT,draft.cut))+selectField("system",opt("",t("select"),draft.system)+SYS.map(x=>opt(x,x==="Other"?t("notSpecified"):x,draft.system)).join(""))+'</div><div id="measureFields">'+renderMeasures()+'</div><div class="spacer"></div>'+inputField("url","urlPh",2000,false,true,"url")+'<div class="field">'+label("f-note","note")+'<textarea id="f-note" rows="1" maxlength="1000" placeholder="'+esc(t("notePh"))+'">'+esc(draft.note)+'</textarea></div></div></details><button type="submit" id="saveButton" class="primary full">'+esc(t(editing?"save":"register"))+'</button></form></section>'
+}
+function itemTitle(i){return i.brand+(i.product?" · "+i.product:"")}
+function itemLabel(i){return itemTitle(i)+" · "+i.size+" · "+personName(i.person)}
+function itemMeasurements(i){const list=fieldsFor(i.category).filter(x=>hasOwn(i.measures,x[0])).map(f=>({name:fieldLabel(f[0]),cm:i.measures[f[0]]}));return list.concat(i.extras.map(x=>({name:x.name,cm:x.cm})))}
+function itemHTML(i){
+ const id=esc(i.id),tags=(i.favorite?'<span class="tag favorite">'+esc(t("favorite"))+'</span>':'')+(i.reference?'<span class="tag good">'+esc(t("reference"))+'</span>':'');
+ const fit=i.fit?optionLabel(FIT,i.fit):"",cut=i.cut?optionLabel(CUT,i.cut):"";
+ const ms=itemMeasurements(i);
+ return '<article class="card size-item" data-id="'+id+'"><div class="item-top"><div><p class="category">'+esc(personName(i.person)+" · "+catName(i.category))+'</p><h3>'+esc(itemTitle(i))+'</h3></div><div class="tags">'+tags+'</div></div><div class="card-size">'+esc(i.size)+(i.system?' <span class="tag">'+esc(i.system==="Other"?t("notSpecified"):i.system)+'</span>':'')+'</div>'+([fit,cut,i.widthCode?t("widthCode")+": "+i.widthCode:""].filter(Boolean).length?'<p class="muted">'+esc([fit,cut,i.widthCode?t("widthCode")+": "+i.widthCode:""].filter(Boolean).join(" · "))+'</p>':'')+(ms.length?'<div class="measure-line">'+ms.map(x=>'<span>'+esc(x.name)+' <b>'+esc(showNum(x.cm)+" "+state.unit)+'</b></span>').join("")+'</div>':'')+(i.note?'<p class="muted">'+esc(i.note)+'</p>':'')+'<div class="actions"><button type="button" class="fav-btn" aria-pressed="'+i.favorite+'" data-action="favorite" data-id="'+id+'">'+(i.favorite?"★ ":"☆ ")+esc(t("favorite"))+'</button><button type="button" class="ref-btn" aria-pressed="'+i.reference+'" data-action="reference" data-id="'+id+'">'+esc(t(i.reference?"unsetRef":"setRef"))+'</button></div><div class="actions">'+(i.url?'<a href="'+esc(i.url)+'" target="_blank" rel="noopener noreferrer">'+esc(t("open"))+'</a>':'')+'<button type="button" data-action="compareItem" data-id="'+id+'">'+esc(t("compare"))+'</button><button type="button" data-action="copy" data-id="'+id+'">'+esc(t("copy"))+'</button><button type="button" data-action="edit" data-id="'+id+'">'+esc(t("edit"))+'</button><button type="button" class="danger" data-action="delete" data-id="'+id+'">'+esc(t("delete"))+'</button></div></article>'
+}
+function matches(i,q){return [personName(i.person),catName(i.category),i.brand,i.product,i.size,i.system,optionLabel(FIT,i.fit),optionLabel(CUT,i.cut),i.note].some(x=>fold(x).includes(fold(q)))}
+function filtered(){let a=state.items.filter(i=>(!personFilter||i.person===personFilter)&&(!catFilter||i.category===catFilter)&&(flagFilter==="all"||flagFilter==="favorite"&&i.favorite||flagFilter==="reference"&&i.reference)&&matches(i,search));return a.sort((a,b)=>sort==="oldest"?a.created.localeCompare(b.created):sort==="brand"?a.brand.localeCompare(b.brand,state.lang):b.created.localeCompare(a.created))}
+function populateList(){const el=$("listItems");if(!el)return;const a=filtered();el.innerHTML=a.length?a.map(itemHTML).join(""):'<section class="card empty">'+esc(t(state.items.length?"noMatch":"empty"))+'</section>'}
+function renderList(){return '<div class="filters"><input id="search" class="wide" type="search" placeholder="'+esc(t("search"))+'" aria-label="'+esc(t("search"))+'" value="'+esc(search)+'"><select id="personFilter" aria-label="'+esc(t("person"))+'">'+personOptions(personFilter,true)+'</select><select id="catFilter" aria-label="'+esc(t("category"))+'">'+catOptions(catFilter,true)+'</select><select id="flagFilter" aria-label="'+esc(t("favorites"))+'">'+[["all","all"],["favorite","favorites"],["reference","references"]].map(x=>opt(x[0],t(x[1]),flagFilter)).join("")+'</select><select id="sort" aria-label="'+esc(t("newest"))+'">'+[["newest","newest"],["oldest","oldest"],["brand","brandAsc"]].map(x=>opt(x[0],t(x[1]),sort)).join("")+'</select></div><div id="listItems"></div>'}
+function entryOptions(a,selected){return opt("",t("pickItem"),selected)+a.map(i=>opt(i.id,itemLabel(i),selected)).join("")}
+function compareMap(i){const m=new Map();for(const f of fieldsFor(i.category)){if(hasOwn(i.measures,f[0]))m.set("standard:"+f[0],{name:fieldLabel(f[0]),cm:i.measures[f[0]]})}for(const x of i.extras)m.set("custom:"+fold(x.name),{name:x.name,cm:x.cm});return m}
+function renderComparison(){
+ const a=state.items.find(i=>i.id===compareA);if(!a)compareA="";
+ const eligible=a?state.items.filter(i=>i.category===a.category&&i.id!==a.id):[];
+ const b=eligible.find(i=>i.id===compareB);if(!b)compareB="";
+ let html='<section class="card"><h2>'+esc(t("compare"))+'</h2><p class="hint">'+esc(t("compareIntro"))+'</p><div class="field">'+label("compareA","compareA")+'<select id="compareA" class="'+(!a?"empty-select":"")+'">'+entryOptions(state.items,compareA)+'</select></div><div class="field">'+label("compareB","compareB")+'<select id="compareB" '+(!a||!eligible.length?"disabled ":"")+'class="'+(!b?"empty-select":"")+'">'+entryOptions(eligible,compareB)+'</select></div>'+(a&&!eligible.length?'<p class="hint">'+esc(t("noSecond"))+'</p>':'')+'</section>';
+ if(!a||!b)return html;
+ const am=compareMap(a),bm=compareMap(b),keys=[...new Set([...am.keys(),...bm.keys()])];
+ html+='<section class="card"><div class="compare-head">'+[a,b].map((i,j)=>'<div class="compare-card"><p class="category">'+esc(j===0?"A":"B")+'</p><p class="muted">'+esc(personName(i.person))+'</p>'+esc(itemTitle(i))+'<strong>'+esc(i.size)+'</strong>'+(i.fit?'<span class="tag">'+esc(optionLabel(FIT,i.fit))+'</span>':'')+'</div>').join("")+'</div>';
+ if(!keys.length&&!a.widthCode&&!b.widthCode)html+='<p class="empty">'+esc(t("compareNeed"))+'</p>';
+ else {
+ html+='<table class="compare-table"><thead><tr><th>'+esc(t("measure"))+'</th><th>A</th><th>B</th><th>'+esc(t("difference"))+'</th></tr></thead><tbody>';
+ for(const k of keys){const av=am.get(k),bv=bm.get(k),diff=av&&bv?bv.cm-av.cm:null;const fmt=x=>x?esc(showNum(x.cm)+" "+state.unit):"—";const rounded=diff===null?null:Number((diff/factor(state.unit)).toFixed(3));html+='<tr><td>'+esc((av||bv).name)+'</td><td>'+fmt(av)+'</td><td>'+fmt(bv)+'</td><td>'+(diff===null?"—":esc((rounded>0?"+":"")+showNum(diff)+" "+state.unit))+'</td></tr>'}
+ if(a.widthCode||b.widthCode)html+='<tr><td>'+esc(t("widthCodeCompare"))+'</td><td>'+esc(a.widthCode||"—")+'</td><td>'+esc(b.widthCode||"—")+'</td><td>—</td></tr>';
+ html+='</tbody></table>'}
+ return html+'<p class="hint">'+esc(t("compareHint"))+'</p></section>'
+}
+function settingRow(id,name,type,builtIn=false){return '<div class="setting-row"><span>'+esc(name)+(builtIn?' <span class="tag">'+esc(t("builtIn"))+'</span>':'')+'</span>'+(builtIn?'':'<div class="manage-actions"><button type="button" data-action="rename'+type+'" data-id="'+esc(id)+'">'+esc(t("edit"))+'</button><button type="button" class="danger" data-action="delete'+type+'" data-id="'+esc(id)+'">'+esc(t("delete"))+'</button></div>')+'</div>'}
+function renderSettings(){
+ return '<section class="card"><h2>'+esc(t("unit"))+'</h2><div class="unit-toggle">'+["cm","inch"].map(u=>'<button type="button" data-unit="'+u+'" aria-pressed="'+(u===state.unit)+'">'+u+'</button>').join("")+'</div><p class="hint">'+esc(t("unitHelp"))+'</p></section><section class="card"><h2>'+esc(t("people"))+'</h2><form id="personForm" class="setting-form"><div class="field"><label for="personName">'+esc(t("person"))+' <span class="optional">('+esc(t("required"))+')</span></label><input id="personName" required maxlength="60" placeholder="'+esc(t("personPh"))+'"></div><button type="submit" class="primary">'+esc(t("addBtn"))+'</button></form>'+peopleOf(state).map(p=>settingRow(p.id,p.name,"Person",p.builtIn)).join("")+'</section><section class="card"><h2>'+esc(t("categories"))+'</h2><form id="catForm"><div class="field"><label for="catName">'+esc(t("category"))+' <span class="optional">('+esc(t("required"))+')</span></label><input id="catName" maxlength="60" required placeholder="'+esc(t("categoryPh"))+'"></div><div class="setting-form"><div class="field"><label for="catTemplate">'+esc(t("template"))+'</label><select id="catTemplate">'+[["other","templateOther"],["upper","templateUpper"],["bottom","templateBottom"],["shoe","templateShoe"],["accessory","templateAccessory"]].map(x=>opt(x[0],t(x[1]),"other")).join("")+'</select></div><button type="submit" class="primary">'+esc(t("addBtn"))+'</button></div></form>'+catsOf(state).map(c=>settingRow(c.id,catName(c.id),"Category",c.builtIn)).join("")+'</section><section class="card"><h2>'+esc(t("backup"))+'</h2><p class="muted">'+esc(t("backupHelp"))+'</p><div class="two"><button type="button" data-action="export">'+esc(t("export"))+'</button><button type="button" data-action="import">'+esc(t("import"))+'</button></div><input class="file" id="restoreFile" type="file" accept=".json,application/json" aria-label="'+esc(t("import"))+'"></section><section class="card"><h2>'+esc(t("privacy"))+'</h2><p class="muted">'+esc(t("privacyText"))+'</p></section>'+(blocked?'<button class="full" data-action="reload">'+esc(t("reload"))+'</button>':'')
+}
+function render(){
+ document.documentElement.lang=state.lang;document.documentElement.dataset.theme=state.theme;document.querySelector('meta[name="theme-color"]').content=state.theme==="dark"?"#0c1421":"#f5f7fa";
+ $("subtitle").textContent=t("subtitle");$("language").textContent=state.lang==="ja"?"EN":"JP";$("theme").textContent=state.theme==="dark"?pair("ライト","Light"):pair("ダーク","Dark");
+ $("nav").innerHTML=["add","list","compare","settings"].map(k=>'<button type="button" data-tab="'+k+'" class="'+(k===tab?"active":"")+'" '+(k===tab?'aria-current="page"':'')+'>'+esc(t(k))+'</button>').join("");
+ $("screen").innerHTML=tab==="add"?renderForm():tab==="list"?renderList():tab==="compare"?renderComparison():renderSettings();
+ updateBlock();if(tab==="list")populateList()
+}
+function switchTab(k){if(tab===k)return;capture();tab=k;if(tab==="compare"&&!state.items.some(i=>i.id===compareA)){compareA=state.items.find(i=>i.reference)?.id||"";compareB=""}render();window.scrollTo(0,0)}
+function resetDraft(person="self"){editing=null;draft=blank(peopleOf(state).some(p=>p.id===person)?person:"self");original=clone(draft)}
+function submitForm(){
+ capture();const person=draft.person,category=draft.category,brand=draft.brand.trim(),size=draft.size.trim(),url=draft.url.trim();
+ let err=!peopleOf(state).some(p=>p.id===person)?"invalidPerson":!catDef(category)?"invalidCat":!brand?"invalidBrand":!size?"invalidSize":!validURL(url)?"invalidURL":"";
+ const legal=new Set(fieldsFor(category).map(x=>x[0]));const measures={};
+ for(const [k,v] of Object.entries(draft.measures)){if(!legal.has(k))continue;if(v.text.trim()&&!numOK(v.cm)){err=err||"invalidMeasure";continue}if(numOK(v.cm))measures[k]=v.cm}
+ const extras=[],extraNames=new Set();for(const x of draft.extras){const name=x.name.trim();if(!name&&!x.val.text.trim())continue;if(!name||!numOK(x.val.cm)||extraNames.has(fold(name))){err=err||"invalidMetric";continue}extraNames.add(fold(name));extras.push({name,cm:x.val.cm})}
+ if(err){message(err,true);if(err==="invalidMeasure"||err==="invalidMetric"||err==="invalidURL"){$("detailPanel").open=true;draft.details=true}const id={invalidPerson:"f-person",invalidCat:"f-category",invalidBrand:"f-brand",invalidSize:"f-size",invalidURL:"f-url"}[err];$(id)?.focus();return}
+ if(!editing&&state.items.length>=20000){message("limit",true);return}
+ const old=state.items.find(i=>i.id===editing);if(editing&&!old){message("conflict",true);return}
+ const now=new Date().toISOString(),ref=!!old?.reference&&old.person===person&&old.category===category;
+ const data={person,category,brand,product:draft.product.trim(),size,system:draft.system,fit:draft.fit,cut:draft.cut,widthCode:catDef(category)?.template==="shoe"?draft.widthCode.trim():"",measures,extras,url,note:draft.note.trim(),favorite:!!old?.favorite,reference:ref,updated:now};
+ if(mutate(s=>{if(old)Object.assign(s.items.find(x=>x.id===old.id),data);else s.items.push({...data,id:uid(),created:now})},old?"saved":"added")){resetDraft(person);search="";personFilter="";catFilter="";flagFilter="all";sort="newest";tab="list";render();window.scrollTo(0,0)}
+}
+function editItem(i){if(!i)return;if(dirty()&&!confirm(t("discard")))return;editing=i.id;draft={person:i.person,category:i.category,brand:i.brand,product:i.product,size:i.size,system:i.system,fit:i.fit,cut:i.cut,widthCode:i.widthCode,url:i.url,note:i.note,measures:Object.fromEntries(Object.entries(i.measures).map(([k,v])=>[k,cell(v)])),extras:i.extras.map(x=>({id:uid(),name:x.name,val:cell(x.cm)})),details:!!(Object.keys(i.measures).length||i.extras.length||i.url||i.note||i.system||i.cut||i.widthCode)};original=clone(draft);tab="add";render();window.scrollTo(0,0)}
+function changeCategory(v){capture();const prev=draft.category,nextFields=new Set(fieldsFor(v).map(x=>x[0])),removed=Object.keys(draft.measures).some(k=>!nextFields.has(k)&&draft.measures[k].text.trim())||!!(draft.widthCode&&catDef(v)?.template!=="shoe");if(removed&&!confirm(t("changeCat"))){$("f-category").value=prev;return}draft.category=v;for(const k of Object.keys(draft.measures))if(!nextFields.has(k))delete draft.measures[k];if(catDef(v)?.template!=="shoe")draft.widthCode="";render()}
+function copyContents(i){return [APP, itemTitle(i),catName(i.category),t("size")+": "+i.size+(i.system?" ("+(i.system==="Other"?t("notSpecified"):i.system)+")":""),i.fit?t("fit")+": "+optionLabel(FIT,i.fit):"",i.cut?t("cut")+": "+optionLabel(CUT,i.cut):"",i.widthCode?t("widthCode")+": "+i.widthCode:"",...itemMeasurements(i).map(x=>x.name+": "+showNum(x.cm)+" "+state.unit)].filter(Boolean).join("\n")}
+async function doCopy(i){const text=copyContents(i);try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(text);message("copied");return}catch{}const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:0;top:0;opacity:0;width:1px;height:1px";document.body.append(ta);ta.select();ta.setSelectionRange(0,text.length);let ok=false;try{ok=document.execCommand("copy")}catch{}ta.remove();if(ok){message("copied");return}copyText=text;copyShown=true;$("copyPanel").hidden=false;$("copyText").value=copyText;$("copyHeading").textContent=t("copyTitle");$("copyHint").textContent=t("copyManual");$("copyClose").textContent=t("close");$("copyText").focus();$("copyText").select()}
+function localStamp(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")+"-"+[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,"0")).join("")}
+function download(raw,name){const u=URL.createObjectURL(new Blob([raw],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}
+function exportBackup(){try{const d=new Date(),stamp=localStamp(d);if(blocked&&blockReason==="loadError"&&loadedRaw!==null){download(loadedRaw,"size-os-recovery-"+stamp+".json");return}download(JSON.stringify({app:APP,schemaVersion:SCHEMA,exportedAt:d.toISOString(),data:state},null,2),"size-os-backup-"+stamp+".json")}catch{message("exportError",true)}}
+async function restoreFile(f){if(!f)return;try{if(f.size>20e6)throw Error();const b=JSON.parse(await f.text());if(b.app!==APP||b.schemaVersion!==SCHEMA)throw Error();const n=validate(b.data);if(!confirm(t("restoreConfirm")))return;if(commit(n,true)){resetDraft();search="";personFilter="";catFilter="";flagFilter="all";sort="newest";compareA="";compareB="";render();message("restored")}}catch{message("restoreError",true)}finally{if($("restoreFile"))$("restoreFile").value=""}}
+function nameExists(type,name,except=""){const f=fold(name);return type==="Person"?["自分","myself"].includes(f)||state.people.some(x=>x.id!==except&&fold(x.name)===f):CATS.some(x=>[fold(x[1]),fold(x[2])].includes(f))||state.categories.some(x=>x.id!==except&&fold(x.name)===f)}
+function renameEntry(type,id){const key=type==="Person"?"people":"categories",entry=state[key].find(x=>x.id===id);if(!entry)return;const value=prompt(t("renamePrompt"),entry.name);if(value===null)return;const name=value.trim();if(!nameOK(name)){message("invalidName",true);return}if(nameExists(type,name,id)){message("duplicateName",true);return}if(mutate(s=>s[key].find(x=>x.id===id).name=name,"saved"))render()}
+function deleteEntry(type,id){const person=type==="Person",key=person?"people":"categories",entry=state[key].find(x=>x.id===id);if(!entry)return;if(state.items.some(i=>(person?i.person:i.category)===id)){message(person?"personUsed":"categoryUsed",true);return}if(!confirm(t(person?"confirmPerson":"confirmCategory")))return;if(mutate(s=>s[key]=s[key].filter(x=>x.id!==id),"deleted")){if(person){if(draft.person===id)draft.person="self";if(personFilter===id)personFilter=""}else{if(draft.category===id){draft.category="";draft.measures={};draft.widthCode=""}if(catFilter===id)catFilter=""}render()}}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="language"||b.id==="theme"){capture();const s=clone(state);if(b.id==="language")s.lang=s.lang==="ja"?"en":"ja";else s.theme=s.theme==="light"?"dark":"light";if(commit(s))render();return}
+ if(b.dataset.tab){switchTab(b.dataset.tab);return}
+ if(b.dataset.unit){const u=b.dataset.unit;if(u===state.unit)return;capture();if(mutate(s=>s.unit=u,"saved")){reunitDraft();for(const m of [...Object.values(original.measures),...original.extras.map(x=>x.val)])if(numOK(m.cm))m.text=valueText(m.cm);render()}return}
+ if(b.dataset.fit){capture();draft.fit=draft.fit===b.dataset.fit?"":b.dataset.fit;document.querySelectorAll("[data-fit]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.fit===draft.fit)));return}
+ const a=b.dataset.action,id=b.dataset.id,i=state.items.find(x=>x.id===id);
+ if(a==="addMetric"){capture();if(!draft.category){message("invalidCat",true);return}if(draft.extras.length>=20){message("limit",true);return}draft.extras.push({id:uid(),name:"",val:{text:"",cm:null}});draft.details=true;render();$("n-"+draft.extras.at(-1).id)?.focus();return}
+ if(a==="removeMetric"){capture();draft.extras=draft.extras.filter(x=>x.id!==id);draft.details=true;render();return}
+ if(a==="cancelEdit"){if(dirty()&&!confirm(t("discard")))return;resetDraft();tab="list";render();return}
+ if(a==="edit"){editItem(i);return}
+ if(a==="favorite"&&i){if(mutate(s=>{const x=s.items.find(y=>y.id===id);x.favorite=!x.favorite;x.updated=new Date().toISOString()},"saved"))populateList();return}
+ if(a==="reference"&&i){const existing=state.items.find(x=>x.id!==i.id&&x.person===i.person&&x.category===i.category&&x.reference);if(!i.reference&&existing&&!confirm(t("confirmReplaceRef")))return;if(mutate(s=>{const x=s.items.find(y=>y.id===id);const next=!x.reference;if(next)for(const y of s.items)if(y.person===x.person&&y.category===x.category)y.reference=false;x.reference=next;x.updated=new Date().toISOString()},"saved"))populateList();return}
+ if(a==="delete"&&i){if(!confirm(t("confirmDelete")))return;if(mutate(s=>s.items=s.items.filter(x=>x.id!==id),"deleted")){if(editing===id)resetDraft();if(compareA===id)compareA="";if(compareB===id)compareB="";render()}return}
+ if(a==="compareItem"&&i){const ref=state.items.find(x=>x.id!==i.id&&x.person===i.person&&x.category===i.category&&x.reference);compareA=ref?.id||i.id;compareB=ref?i.id:"";switchTab("compare");return}
+ if(a==="copy"&&i){doCopy(i);return}
+ if(a==="closeCopy"){copyShown=false;copyText="";$("copyText").value="";$("copyPanel").hidden=true;return}
+ if(a==="renamePerson"||a==="renameCategory"){renameEntry(a==="renamePerson"?"Person":"Category",id);return}
+ if(a==="deletePerson"||a==="deleteCategory"){deleteEntry(a==="deletePerson"?"Person":"Category",id);return}
+ if(a==="export")exportBackup();if(a==="import")$("restoreFile")?.click();if(a==="reload")location.reload()
+});
+document.addEventListener("submit",e=>{
+ if(e.target.id==="sizeForm"){e.preventDefault();submitForm();return}
+ if(e.target.id==="personForm"||e.target.id==="catForm"){e.preventDefault();const person=e.target.id==="personForm",type=person?"Person":"Category",key=person?"people":"categories",name=$(person?"personName":"catName").value.trim();if(!nameOK(name)){message("invalidName",true);return}if(nameExists(type,name)){message("duplicateName",true);return}if(state[key].length>=500){message("limit",true);return}const x={id:uid(),name};if(!person)x.template=$("catTemplate").value;if(mutate(s=>s[key].push(x),"added"))render()}
+});
+document.addEventListener("input",e=>{const id=e.target.id;if(id==="search"){search=e.target.value;populateList()}});
+document.addEventListener("change",e=>{const id=e.target.id;if(id==="f-category"){changeCategory(e.target.value);return}if(id?.startsWith("f-")&&e.target.tagName==="SELECT")e.target.classList.toggle("empty-select",!e.target.value);
+ if(id==="personFilter"){personFilter=e.target.value;populateList()}if(id==="catFilter"){catFilter=e.target.value;populateList()}if(id==="flagFilter"){flagFilter=e.target.value;populateList()}if(id==="sort"){sort=e.target.value;populateList()}if(id==="compareA"){compareA=e.target.value;compareB="";render()}if(id==="compareB"){compareB=e.target.value;render()}if(id==="restoreFile")restoreFile(e.target.files?.[0])
+});
+render();
+</script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"472c04b00146434bb0c8b7852f98ab23"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
